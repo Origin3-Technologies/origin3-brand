@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origin3 — Brand Book v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o3: #2563EB;
+  --o3-2: #3B82F6;
+  --o3-light: #93C5FD;
+  --o3bg: #EFF6FF;
+  --o3bg2: #DBEAFE;
+  --dark: #0C1929;
+  --text: #0F172A;
+  --muted: #475569;
+  --sub: #94A3B8;
+  --border: #E2E8F0;
+  --surf: #F8FAFC;
+  --white: #FFFFFF;
+  --amber: #D97706;
+  --red: #DC2626;
+  --green: #0F6E56;
+  --gl-mint: #9FE1CB;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+
+/* ── SIDEBAR NAV ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 240px; height: 100vh;
+  background: var(--dark); padding: 28px 0; z-index: 100;
+  overflow-y: auto; display: flex; flex-direction: column;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.1) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+.sidebar-logo {
+  font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800;
+  color: var(--white); padding: 0 24px; margin-bottom: 4px;
+}
+.sidebar-logo span { color: var(--o3-light); }
+.sidebar-sub {
+  font-size: 11px; color: rgba(255,255,255,.3); padding: 0 24px;
+  margin-bottom: 32px; letter-spacing: 1px; text-transform: uppercase;
+}
+.sidebar-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,.25); padding: 0 24px; margin: 20px 0 8px;
+}
+.sidebar a {
+  display: block; padding: 8px 24px; font-size: 13px; color: rgba(255,255,255,.5);
+  text-decoration: none; transition: all .15s; border-left: 3px solid transparent;
+}
+.sidebar a:hover { color: var(--o3-light); background: rgba(255,255,255,.04); }
+.sidebar a.active { color: var(--white); border-left-color: var(--o3-2); background: rgba(255,255,255,.06); }
+.sidebar-footer {
+  margin-top: auto; padding: 20px 24px; border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 11px; color: rgba(255,255,255,.2);
+}
+
+/* ── MAIN ── */
+.main { margin-left: 240px; }
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: var(--dark); position: relative; overflow: hidden; padding: 40px;
+}
+.cover::before {
+  content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.18) 0%, transparent 70%);
+}
+.cover::after {
+  content: ''; position: absolute; bottom: -15%; left: -10%; width: 500px; height: 500px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(147,197,253,.1) 0%, transparent 70%);
+}
+.cover-content { position: relative; z-index: 1; }
+.cover-wordmark { font-family: 'Sora', sans-serif; font-size: 72px; font-weight: 800; color: var(--white); margin-bottom: 8px; letter-spacing: -1px; }
+.cover-wordmark span { color: var(--o3-light); }
+.cover-tagline { font-size: 18px; color: rgba(255,255,255,.4); margin-bottom: 48px; }
+.cover-title { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--o3-2); margin-bottom: 8px; }
+.cover-version { font-size: 13px; color: rgba(255,255,255,.25); }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 64px; border-bottom: 1px solid var(--border);
+  max-width: 100%; overflow-x: hidden;
+}
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--o3); margin-bottom: 8px;
+}
+.section h2 {
+  font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 800;
+  color: var(--dark); letter-spacing: -0.5px; margin-bottom: 8px;
+}
+.section-desc { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 600px; margin-bottom: 40px; }
+.subsection { margin-bottom: 48px; }
+.subsection h3 {
+  font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700;
+  color: var(--dark); margin-bottom: 16px;
+}
+.subsection p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; max-width: 640px; }
+
+/* ── LOGO DISPLAY ── */
+.logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
+.logo-box {
+  border-radius: 16px; padding: 40px 32px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; min-height: 180px; position: relative;
+}
+.logo-box-label {
+  position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
+  font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.logo-box .wordmark { font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 800; }
+.logo-box .wordmark-sm { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 800; }
+.logo-box .wordmark-vertical { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800; text-align: center; line-height: 1.1; }
+.logo-box .icon-mark {
+  width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800;
+}
+
+.bg-white { background: var(--white); border: 1px solid var(--border); }
+.bg-white .logo-box-label { color: var(--sub); }
+.bg-dark { background: var(--dark); }
+.bg-dark .logo-box-label { color: rgba(255,255,255,.3); }
+.bg-blue { background: var(--o3); }
+.bg-blue .logo-box-label { color: rgba(255,255,255,.4); }
+.bg-surf { background: var(--surf); border: 1px solid var(--border); }
+.bg-surf .logo-box-label { color: var(--sub); }
+.bg-o3bg { background: var(--o3bg); border: 1px solid var(--o3bg2); }
+.bg-o3bg .logo-box-label { color: var(--o3); }
+
+/* ── COLOR PALETTE ── */
+.color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+.color-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.color-swatch { height: 100px; display: flex; align-items: flex-end; padding: 10px 14px; }
+.color-swatch span { font-size: 11px; font-weight: 600; border-radius: 4px; padding: 2px 8px; }
+.color-info { padding: 12px 14px; background: var(--white); }
+.color-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.color-values { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ── TYPOGRAPHY ── */
+.type-specimen { margin-bottom: 32px; padding: 28px 32px; border-radius: 14px; border: 1px solid var(--border); background: var(--surf); }
+.type-name { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--o3); margin-bottom: 16px; }
+.type-sample-sora { font-family: 'Sora', sans-serif; }
+.type-sample-dm { font-family: 'DM Sans', sans-serif; }
+.type-sample-jb { font-family: 'JetBrains Mono', monospace; }
+.type-weights { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 16px; }
+.type-weight { font-size: 12px; color: var(--muted); }
+.type-weight strong { color: var(--dark); }
+.type-usage { display: inline-block; font-size: 10px; background: var(--o3bg); color: var(--o3); padding: 3px 10px; border-radius: 20px; font-weight: 600; margin-top: 8px; }
+
+/* ── SPACING / CLEARSPACE ── */
+.clearspace-demo {
+  display: inline-flex; position: relative; padding: 40px; margin: 20px 0;
+  border: 2px dashed var(--o3bg2); border-radius: 12px; background: var(--surf);
+}
+.clearspace-demo .wordmark { font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 800; color: var(--dark); }
+.clearspace-demo .wordmark span { color: var(--o3); }
+.clearspace-x {
+  position: absolute; font-size: 10px; font-weight: 700; color: var(--o3-2);
+  font-family: 'JetBrains Mono', monospace;
+}
+.clearspace-x.top { top: 12px; left: 50%; transform: translateX(-50%); }
+.clearspace-x.bottom { bottom: 12px; left: 50%; transform: translateX(-50%); }
+.clearspace-x.left { left: 12px; top: 50%; transform: translateY(-50%); }
+.clearspace-x.right { right: 12px; top: 50%; transform: translateY(-50%); }
+
+/* ── DO / DON'T ── */
+.dos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.do-card, .dont-card { border-radius: 12px; overflow: hidden; }
+.do-card { border: 2px solid var(--o3-2); }
+.dont-card { border: 2px solid var(--red); }
+.do-header { background: var(--o3-2); color: var(--white); font-size: 12px; font-weight: 700; padding: 8px 16px; letter-spacing: 1px; }
+.dont-header { background: var(--red); color: var(--white); font-size: 12px; font-weight: 700; padding: 8px 16px; letter-spacing: 1px; }
+.do-body, .dont-body { padding: 20px; background: var(--surf); }
+.do-item, .dont-item { font-size: 13px; color: var(--muted); padding: 6px 0; display: flex; align-items: start; gap: 8px; }
+.do-item::before { content: ''; width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233B82F6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center; }
+.dont-item::before { content: ''; width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23DC2626' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") no-repeat center; }
+
+/* ── APPLICATION MOCKUPS ── */
+.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.app-card {
+  border-radius: 16px; border: 1px solid var(--border); overflow: hidden; background: var(--white);
+}
+.app-card-header {
+  padding: 12px 20px; background: var(--surf); border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+}
+.app-card-body { padding: 24px; }
+
+/* Email signature */
+.email-sig { font-family: 'DM Sans', sans-serif; padding: 0; }
+.sig-name { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--dark); }
+.sig-title { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.sig-divider { width: 40px; height: 3px; background: var(--o3); border-radius: 2px; margin-bottom: 12px; }
+.sig-logo { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+.sig-logo span { color: var(--o3); }
+.sig-company { font-size: 11px; color: var(--sub); margin-bottom: 6px; }
+.sig-contact { font-size: 12px; color: var(--muted); line-height: 1.8; }
+.sig-contact a { color: var(--o3); text-decoration: none; }
+
+/* Business card */
+.bcard {
+  width: 100%; aspect-ratio: 3.5 / 2; border-radius: 12px; overflow: hidden;
+  position: relative; box-shadow: 0 8px 32px rgba(0,0,0,.12);
+}
+.bcard-front { background: var(--white); padding: 0; display: flex; height: 100%; position: relative; }
+.bcard-back { background: var(--o3); padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; }
+.bcard-name { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--dark); }
+.bcard-role { font-size: 14px; color: var(--muted); margin-top: 3px; }
+.bcard-logo { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 800; color: var(--dark); }
+.bcard-logo span { color: var(--o3); }
+.bcard-info { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.7; }
+.bcard-back .wordmark { font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 800; color: var(--white); }
+.bcard-back .wordmark span { color: var(--o3-light); }
+.bcard-back .tagline { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 10px; }
+.bcard-back-stripe { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--o3-light), var(--o3-2)); }
+
+/* QR code on front */
+.bcard-qr-front {
+  width: 60px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+}
+.bcard-qr-front svg { width: 56px; height: 56px; }
+.bcard-qr-url { font-size: 9px; color: var(--sub); margin-top: 3px; text-align: center; letter-spacing: 0.3px; }
+.bcard-qr-dark .bcard-qr-url { color: rgba(255,255,255,.35); }
+
+/* Variant A: Split accent bar */
+.bcard-v-a .bcard-accent {
+  width: 72px; background: var(--o3); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; flex-shrink: 0; position: relative;
+}
+.bcard-v-a .bcard-accent::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+.bcard-v-a .bcard-accent .icon-mark {
+  width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 800; color: var(--white);
+  position: relative; z-index: 1;
+}
+.bcard-v-a .bcard-content {
+  flex: 1; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* Variant B: Corner accent */
+.bcard-v-b .bcard-front {
+  flex-direction: column; padding: 24px 28px; justify-content: space-between;
+  background: var(--white);
+}
+.bcard-v-b .bcard-corner {
+  position: absolute; top: 0; right: 0; width: 80px; height: 80px;
+  background: var(--o3); border-radius: 0 0 0 40px;
+}
+.bcard-v-b .bcard-corner::after {
+  content: ''; position: absolute; inset: 0; border-radius: 0 0 0 40px;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.bcard-v-b .bcard-corner .icon-mark {
+  position: absolute; top: 12px; right: 12px;
+  font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 800; color: var(--white);
+  z-index: 1;
+}
+.bcard-v-b .bcard-bar-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--o3), var(--o3-2), var(--o3-light));
+}
+
+/* Variant C: Dark premium */
+.bcard-v-c .bcard-front {
+  flex-direction: column; padding: 24px 28px; justify-content: space-between;
+  background: var(--dark);
+}
+.bcard-v-c .bcard-front::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 16px 16px; pointer-events: none;
+}
+.bcard-v-c .bcard-name { color: var(--white); }
+.bcard-v-c .bcard-role { color: rgba(255,255,255,.4); }
+.bcard-v-c .bcard-logo { color: var(--white); }
+.bcard-v-c .bcard-logo span { color: var(--o3-light); }
+.bcard-v-c .bcard-info { color: rgba(255,255,255,.45); }
+.bcard-v-c .bcard-accent-line {
+  position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 1;
+  background: linear-gradient(90deg, var(--o3), var(--o3-2), var(--o3-light), transparent);
+}
+
+/* ── PRODUCT CARDS ── */
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
+.product-card {
+  border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.product-card-name { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.product-card-desc { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+.product-card-tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* ── APPAREL ── */
+.apparel-item { text-align: center; }
+.apparel-shape {
+  width: 100%; aspect-ratio: 1; border-radius: 16px; display: flex;
+  flex-direction: column; align-items: center; justify-content: center; position: relative;
+}
+.polo-shape { background: var(--dark); }
+.polo-shape-white { background: var(--white); border: 1px solid var(--border); }
+.polo-shape-blue { background: var(--o3); }
+.polo-shape .collar {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 20px; border-radius: 0 0 30px 30px;
+}
+.polo-shape .collar { border: 3px solid rgba(255,255,255,.15); border-top: none; }
+.polo-shape-white .collar { border-color: var(--border); }
+.polo-shape-blue .collar { border-color: rgba(255,255,255,.2); }
+.polo-shape .chest-logo {
+  font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 800;
+  color: var(--white);
+}
+.polo-shape .chest-logo span { color: var(--o3-light); }
+.polo-shape-white .chest-logo { color: var(--dark); }
+.polo-shape-white .chest-logo span { color: var(--o3); }
+.apparel-label { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--dark); margin-top: 12px; }
+.apparel-note { font-size: 11px; color: var(--sub); margin-top: 2px; }
+
+/* ── UI COMPONENTS ── */
+.ui-row { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.ui-btn {
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; transition: all .15s;
+}
+.ui-btn-primary { background: var(--o3); color: var(--white); }
+.ui-btn-primary:hover { background: var(--o3-2); transform: translateY(-1px); }
+.ui-btn-secondary { background: var(--o3bg); color: var(--o3); }
+.ui-btn-secondary:hover { background: var(--o3bg2); }
+.ui-btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.ui-btn-ghost:hover { border-color: var(--o3); color: var(--o3); }
+.ui-btn-danger { background: var(--red); color: var(--white); }
+.ui-btn-danger:hover { background: #b91c1c; }
+
+.ui-input-demo {
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text);
+  background: var(--surf); outline: none; width: 260px;
+}
+.ui-input-demo:focus { border-color: var(--o3); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+.ui-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-right: 8px; }
+.ui-badge-green { background: #dcfce7; color: #166534; }
+.ui-badge-amber { background: #fef9c3; color: #854d0e; }
+.ui-badge-blue { background: #dbeafe; color: #1e40af; }
+.ui-badge-red { background: #fee2e2; color: #991b1b; }
+
+/* ── DARK MODE ── */
+.dark-section { background: var(--dark); border-bottom-color: rgba(255,255,255,.06); }
+.dark-section .section-label { color: var(--o3-2); }
+.dark-section h2 { color: var(--white); }
+.dark-section h3 { color: var(--white); }
+.dark-section .section-desc { color: rgba(255,255,255,.45); }
+.dark-section p { color: rgba(255,255,255,.45); }
+
+/* ── CSS var reference table ── */
+.var-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.var-table th {
+  text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--sub); padding: 0 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.var-table td { padding: 10px 12px; border-bottom: 1px solid var(--surf); color: var(--text); vertical-align: middle; }
+.var-table .var-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--o3); font-weight: 500; }
+.var-swatch { width: 20px; height: 20px; border-radius: 4px; display: inline-block; vertical-align: middle; border: 1px solid rgba(0,0,0,.08); }
+
+/* ── FLYWHEEL ── */
+.flywheel-container { display: flex; justify-content: center; margin: 32px 0; }
+.flywheel-ring {
+  width: 360px; height: 360px; border-radius: 50%; position: relative;
+  border: 3px dashed var(--o3bg2);
+}
+.flywheel-node {
+  position: absolute; background: var(--white); border: 2px solid var(--o3); border-radius: 12px;
+  padding: 10px 16px; font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--o3); white-space: nowrap; transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(37,99,235,.08);
+}
+.flywheel-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  text-align: center;
+}
+.flywheel-center-label { font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 800; color: var(--dark); letter-spacing: 1px; text-transform: uppercase; }
+.flywheel-arrow {
+  position: absolute; color: var(--o3-2); font-size: 14px; transform: translate(-50%, -50%);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .logo-grid, .color-grid { grid-template-columns: repeat(3, 1fr); }
+  .app-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .section { padding: 48px 24px; }
+  .logo-grid { grid-template-columns: 1fr 1fr; }
+  .color-grid { grid-template-columns: repeat(2, 1fr); }
+  .dos-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">Origin<span>3</span></div>
+  <div class="sidebar-sub">Brand Book v1.0</div>
+
+  <div class="sidebar-label">Foundation</div>
+  <a href="#brand-story" class="active">Brand Story</a>
+  <a href="#logo">Logo</a>
+  <a href="#colors">Color Palette</a>
+  <a href="#typography">Typography</a>
+  <a href="#css-vars">CSS Variables</a>
+
+  <div class="sidebar-label">Guidelines</div>
+  <a href="#clearspace">Clear Space</a>
+  <a href="#dos-donts">Do's & Don'ts</a>
+  <a href="#dark-mode">Dark Mode</a>
+  <a href="#product-brands">Product Brands</a>
+
+  <div class="sidebar-label">Applications</div>
+  <a href="#email-sig">Email Signature</a>
+  <a href="#business-card">Business Card</a>
+  <a href="#apparel">Apparel</a>
+  <a href="#ui-components">UI Components</a>
+
+  <div class="sidebar-footer">
+    © 2026 Origin3<br>origin3.ph
+  </div>
+</nav>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="main">
+
+<!-- ═══ COVER ═══ -->
+<div class="cover" id="cover">
+  <div class="cover-content">
+    <div class="cover-title">Brand Guidelines</div>
+    <div class="cover-wordmark">Origin<span>3</span></div>
+    <div class="cover-tagline">Technology that serves the people.</div>
+    <div class="cover-version">Version 1.0 — March 2026</div>
+  </div>
+</div>
+
+<!-- ═══ 1. BRAND STORY ═══ -->
+<div class="section" id="brand-story">
+  <div class="section-label">01 · Brand Story</div>
+  <h2>Technology That Serves the People</h2>
+  <p class="section-desc">Origin3 builds AI-powered technology products for Philippine government and enterprise. We believe public data should be accessible, actionable, and empowering — not locked in spreadsheets and filing cabinets.</p>
+
+  <div class="subsection">
+    <h3>The Name</h3>
+    <p><strong>Origin</strong> — where meaningful data begins. Every insight, every decision, every improvement traces back to a point of origin. <strong>3</strong> — our three pillars: data infrastructure, artificial intelligence, and human-centered design.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Revenue Flywheel</h3>
+    <div class="flywheel-container">
+      <div class="flywheel-ring">
+        <div class="flywheel-node" style="top:5%;left:50%">Pro Services</div>
+        <div class="flywheel-node" style="top:50%;left:98%">Product Adoption</div>
+        <div class="flywheel-node" style="top:95%;left:50%">Managed Services</div>
+        <div class="flywheel-node" style="top:50%;left:2%">Expand & Upsell</div>
+        <div class="flywheel-arrow" style="top:25%;left:80%">→</div>
+        <div class="flywheel-arrow" style="top:75%;left:80%">↓</div>
+        <div class="flywheel-arrow" style="top:75%;left:20%">←</div>
+        <div class="flywheel-arrow" style="top:25%;left:20%">↑</div>
+        <div class="flywheel-center">
+          <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--dark)">Origin<span style="color:var(--o3)">3</span></div>
+          <div class="flywheel-center-label" style="margin-top:4px;color:var(--sub);font-size:9px">Growth Engine</div>
+        </div>
+      </div>
+    </div>
+    <p>Our business model follows a repeating cycle: Professional Services open the door, Product adoption creates stickiness, Managed Services ensure ongoing success, and satisfied clients expand into new use cases.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Product Portfolio</h3>
+    <div class="product-grid">
+      <div class="product-card" style="background:linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border-color: #bbf7d0;">
+        <div class="product-card-name" style="color:#0F6E56">Gov<span style="color:#1D9E75">Lens</span></div>
+        <div class="product-card-desc" style="color:#4A6B5C">AI-powered data infrastructure for Philippine Local Government Units. SaaS platform priced ₱3,999–₱18,999/mo per LGU.</div>
+        <div class="product-card-tag" style="background:#dcfce7;color:#166534">SaaS Platform</div>
+      </div>
+      <div class="product-card" style="background:linear-gradient(135deg, var(--o3bg) 0%, #e0e7ff 100%); border-color: var(--o3bg2);">
+        <div class="product-card-name" style="color:var(--dark)">Origin3 <span style="color:var(--o3)">Node</span></div>
+        <div class="product-card-desc" style="color:var(--muted)">On-premise AI server hardware. 4 tiers from Node (₱90K) to Enterprise (by quote). Runs Ollama + Qwen locally.</div>
+        <div class="product-card-tag" style="background:var(--o3bg);color:var(--o3)">Hardware</div>
+      </div>
+      <div class="product-card" style="background:linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border-color: #e9d5ff;">
+        <div class="product-card-name" style="color:#6b21a8">Origin3 <span style="color:#9333ea">AI</span></div>
+        <div class="product-card-desc" style="color:#6b21a8;">Custom LLM fine-tuning service. ₱15K–₱80K setup + ₱8K–₱30K/yr maintenance.</div>
+        <div class="product-card-tag" style="background:#f3e8ff;color:#7c3aed">AI Service</div>
+      </div>
+    </div>
+    <p>All products include o3 Identity — our single sign-on authentication service. No external AI brand names should appear in any Origin3 materials.</p>
+  </div>
+</div>
+
+<!-- ═══ 2. LOGO ═══ -->
+<div class="section" id="logo">
+  <div class="section-label">02 · Logo</div>
+  <h2>Logo Variations</h2>
+  <p class="section-desc">The Origin3 wordmark is the primary brand identifier. "Origin" uses the body text color of the context. "3" always uses the primary blue (#2563EB) on light backgrounds or light blue (#93C5FD) on dark backgrounds.</p>
+
+  <div class="subsection">
+    <h3>Primary Wordmark — Horizontal</h3>
+    <div class="logo-grid">
+      <div class="logo-box bg-white">
+        <div class="wordmark" style="color:var(--dark)">Origin<span style="color:var(--o3)">3</span></div>
+        <div class="logo-box-label">On white</div>
+      </div>
+      <div class="logo-box bg-dark">
+        <div class="wordmark" style="color:var(--white)">Origin<span style="color:var(--o3-light)">3</span></div>
+        <div class="logo-box-label">On dark</div>
+      </div>
+      <div class="logo-box bg-blue">
+        <div class="wordmark" style="color:var(--white)">Origin<span style="color:var(--o3-light)">3</span></div>
+        <div class="logo-box-label">On blue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Vertical Stacked</h3>
+    <div class="logo-grid">
+      <div class="logo-box bg-white">
+        <div class="wordmark-vertical" style="color:var(--dark)">Origin<br><span style="color:var(--o3);font-size:32px">3</span></div>
+        <div class="logo-box-label">On white</div>
+      </div>
+      <div class="logo-box bg-dark">
+        <div class="wordmark-vertical" style="color:var(--white)">Origin<br><span style="color:var(--o3-light);font-size:32px">3</span></div>
+        <div class="logo-box-label">On dark</div>
+      </div>
+      <div class="logo-box bg-blue">
+        <div class="wordmark-vertical" style="color:var(--white)">Origin<br><span style="color:var(--o3-light);font-size:32px">3</span></div>
+        <div class="logo-box-label">On blue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Icon Mark — App Icon / Favicon</h3>
+    <div class="logo-grid">
+      <div class="logo-box bg-white">
+        <div class="icon-mark" style="background:var(--o3);color:var(--white)">O3</div>
+        <div class="logo-box-label">Primary icon</div>
+      </div>
+      <div class="logo-box bg-dark">
+        <div class="icon-mark" style="background:var(--o3);color:var(--white)">O3</div>
+        <div class="logo-box-label">On dark</div>
+      </div>
+      <div class="logo-box bg-surf">
+        <div class="icon-mark" style="background:var(--dark);color:var(--o3-light)">O3</div>
+        <div class="logo-box-label">Dark variant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Compact / Small Sizes</h3>
+    <p>At sizes below 120px width, use the compact wordmark or icon mark. Never scale the full wordmark below 100px — it becomes illegible.</p>
+    <div class="logo-grid">
+      <div class="logo-box bg-white" style="min-height:120px">
+        <div class="wordmark-sm" style="color:var(--dark)">Origin<span style="color:var(--o3)">3</span></div>
+        <div class="logo-box-label">Compact (nav, footer)</div>
+      </div>
+      <div class="logo-box bg-o3bg" style="min-height:120px">
+        <div class="wordmark-sm" style="color:var(--dark)">Origin<span style="color:var(--o3)">3</span></div>
+        <div class="logo-box-label">On branded bg</div>
+      </div>
+      <div class="logo-box bg-dark" style="min-height:120px">
+        <div class="wordmark-sm" style="color:var(--white)">Origin<span style="color:var(--o3-light)">3</span></div>
+        <div class="logo-box-label">Compact dark</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>With Tagline</h3>
+    <div class="logo-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="logo-box bg-white" style="min-height:140px">
+        <div style="text-align:center">
+          <div class="wordmark" style="color:var(--dark);margin-bottom:4px">Origin<span style="color:var(--o3)">3</span></div>
+          <div style="font-size:12px;color:var(--sub);letter-spacing:0.5px">Technology that serves the people.</div>
+        </div>
+        <div class="logo-box-label">English tagline</div>
+      </div>
+      <div class="logo-box bg-dark" style="min-height:140px">
+        <div style="text-align:center">
+          <div class="wordmark" style="color:var(--white);margin-bottom:4px">Origin<span style="color:var(--o3-light)">3</span></div>
+          <div style="font-size:12px;color:rgba(255,255,255,.35);letter-spacing:0.5px">Teknolohiyang naglilingkod sa mamamayan.</div>
+        </div>
+        <div class="logo-box-label">Filipino tagline</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3. COLORS ═══ -->
+<div class="section" id="colors">
+  <div class="section-label">03 · Color Palette</div>
+  <h2>Brand Colors</h2>
+  <p class="section-desc">The Origin3 palette is rooted in blue — conveying trust, technology, and reliability. The palette is designed to work across digital platforms, presentations, print materials, and government-facing documents.</p>
+
+  <div class="subsection">
+    <h3>Primary</h3>
+    <div class="color-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2563EB"><span style="background:rgba(255,255,255,.9);color:#2563EB">Primary</span></div>
+        <div class="color-info">
+          <div class="color-name">Blue</div>
+          <div class="color-values">#2563EB<br>rgb(37, 99, 235)<br>--o3</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#3B82F6"><span style="background:rgba(255,255,255,.9);color:#3B82F6">Secondary</span></div>
+        <div class="color-info">
+          <div class="color-name">Bright Blue</div>
+          <div class="color-values">#3B82F6<br>rgb(59, 130, 246)<br>--o3-2</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#93C5FD"><span style="background:rgba(0,0,0,.5);color:#fff">Accent</span></div>
+        <div class="color-info">
+          <div class="color-name">Sky</div>
+          <div class="color-values">#93C5FD<br>rgb(147, 197, 253)<br>--o3-light</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Backgrounds & Surfaces</h3>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#EFF6FF;border-bottom:1px solid #DBEAFE"><span style="color:#2563EB;background:white">Light</span></div>
+        <div class="color-info"><div class="color-name">Blue Tint</div><div class="color-values">#EFF6FF · --o3bg</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#DBEAFE"><span style="color:#2563EB;background:white">Medium</span></div>
+        <div class="color-info"><div class="color-name">Blue Wash</div><div class="color-values">#DBEAFE · --o3bg2</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"><span style="color:#475569;background:white">Surface</span></div>
+        <div class="color-info"><div class="color-name">Surface</div><div class="color-values">#F8FAFC · --surf</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E2E8F0"><span style="color:#475569;background:white">Border</span></div>
+        <div class="color-info"><div class="color-name">Border</div><div class="color-values">#E2E8F0 · --border</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FFFFFF;border-bottom:1px solid #E2E8F0"><span style="color:#475569;background:var(--surf)">White</span></div>
+        <div class="color-info"><div class="color-name">White</div><div class="color-values">#FFFFFF · --white</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Text & Neutral</h3>
+    <div class="color-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0C1929"><span style="color:#fff;background:rgba(255,255,255,.15)">Dark</span></div>
+        <div class="color-info"><div class="color-name">Navy Dark</div><div class="color-values">#0C1929 · --dark</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0F172A"><span style="color:#fff;background:rgba(255,255,255,.15)">Text</span></div>
+        <div class="color-info"><div class="color-name">Ink</div><div class="color-values">#0F172A · --text</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#475569"><span style="color:#fff;background:rgba(255,255,255,.15)">Muted</span></div>
+        <div class="color-info"><div class="color-name">Slate</div><div class="color-values">#475569 · --muted</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#94A3B8"><span style="color:#fff;background:rgba(0,0,0,.2)">Subtle</span></div>
+        <div class="color-info"><div class="color-name">Cool Gray</div><div class="color-values">#94A3B8 · --sub</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Semantic / Status</h3>
+    <div class="color-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0F6E56"><span style="color:#fff;background:rgba(255,255,255,.15)">Success</span></div>
+        <div class="color-info"><div class="color-name">Forest Green</div><div class="color-values">#0F6E56 · --green</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#D97706"><span style="color:#fff;background:rgba(0,0,0,.15)">Warning</span></div>
+        <div class="color-info"><div class="color-name">Amber</div><div class="color-values">#D97706 · --amber</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#DC2626"><span style="color:#fff;background:rgba(255,255,255,.15)">Error</span></div>
+        <div class="color-info"><div class="color-name">Red</div><div class="color-values">#DC2626 · --red</div></div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0F6E56"><span style="color:#fff;background:rgba(255,255,255,.15)">GovLens</span></div>
+        <div class="color-info"><div class="color-name">GovLens Green</div><div class="color-values">#0F6E56 · product only</div></div>
+      </div>
+    </div>
+    <p style="margin-top:12px">GovLens green (#0F6E56 / #9FE1CB) is reserved exclusively for the GovLens product brand. It should never appear as Origin3's primary color. It may appear alongside Origin3 blue only when showing the product portfolio.</p>
+  </div>
+</div>
+
+<!-- ═══ 4. TYPOGRAPHY ═══ -->
+<div class="section" id="typography">
+  <div class="section-label">04 · Typography</div>
+  <h2>Type System</h2>
+  <p class="section-desc">Three typefaces form the complete Origin3 type system. Each has a specific role — display, body, and data — and they should never be substituted.</p>
+
+  <div class="type-specimen">
+    <div class="type-name">Display — Sora</div>
+    <div class="type-sample-sora" style="font-size: 42px; font-weight: 800; color: var(--dark); letter-spacing: -0.5px;">
+      Origin<span style="color: var(--o3)">3</span>
+    </div>
+    <div class="type-sample-sora" style="font-size: 24px; font-weight: 700; color: var(--muted); margin-top: 8px;">
+      Technology that serves the people.
+    </div>
+    <div class="type-weights">
+      <div class="type-weight"><strong>400</strong> Regular</div>
+      <div class="type-weight"><strong>600</strong> SemiBold</div>
+      <div class="type-weight"><strong>700</strong> Bold</div>
+      <div class="type-weight"><strong>800</strong> ExtraBold</div>
+    </div>
+    <div class="type-usage">Wordmark · Headings · Section Titles · Hero Text</div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-name">Body — DM Sans</div>
+    <div class="type-sample-dm" style="font-size: 16px; color: var(--text); line-height: 1.7;">
+      Origin3 builds AI-powered technology products for Philippine government and enterprise. We believe public data should be accessible, actionable, and empowering — not locked in spreadsheets and filing cabinets.
+    </div>
+    <div class="type-weights">
+      <div class="type-weight"><strong>300</strong> Light</div>
+      <div class="type-weight"><strong>400</strong> Regular</div>
+      <div class="type-weight"><strong>500</strong> Medium</div>
+      <div class="type-weight"><strong>600</strong> SemiBold</div>
+      <div class="type-weight"><strong>700</strong> Bold</div>
+    </div>
+    <div class="type-usage">Body Copy · UI Labels · Navigation · Buttons · Forms</div>
+  </div>
+
+  <div class="type-specimen">
+    <div class="type-name">Data — JetBrains Mono</div>
+    <div class="type-sample-jb" style="font-size: 14px; color: var(--o3); line-height: 1.8;">
+      tenant_slug: "baguio-city"<br>
+      api_endpoint: /v1/datasets<br>
+      storage: s3://govlens-data/raw/
+    </div>
+    <div class="type-weights">
+      <div class="type-weight"><strong>400</strong> Regular</div>
+      <div class="type-weight"><strong>500</strong> Medium</div>
+    </div>
+    <div class="type-usage">Code · API References · Data Values · CSS Variables · Terminal Output</div>
+  </div>
+
+  <div class="subsection">
+    <h3>Type Scale</h3>
+    <div style="border:1px solid var(--border);border-radius:14px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--surf)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">48px</div>
+        <div style="font-family:'Sora',sans-serif;font-size:48px;font-weight:800;color:var(--dark);letter-spacing:-1px;line-height:1.1">Heading 1</div>
+        <div style="font-size:11px;color:var(--sub)">Sora 800</div>
+      </div>
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--surf)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">32px</div>
+        <div style="font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:var(--dark);letter-spacing:-0.5px">Heading 2</div>
+        <div style="font-size:11px;color:var(--sub)">Sora 800</div>
+      </div>
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--surf)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">18px</div>
+        <div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--dark)">Heading 3</div>
+        <div style="font-size:11px;color:var(--sub)">Sora 700</div>
+      </div>
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--surf)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">15px</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;color:var(--muted);line-height:1.7">Body text for paragraphs, descriptions, and general content.</div>
+        <div style="font-size:11px;color:var(--sub)">DM Sans 400</div>
+      </div>
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--surf)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">13px</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--muted)">UI labels, button text, compact descriptions</div>
+        <div style="font-size:11px;color:var(--sub)">DM Sans 500</div>
+      </div>
+      <div style="display:grid;grid-template-columns:100px 1fr 120px;align-items:center;padding:14px 20px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--o3)">11px</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:0.5px;text-transform:uppercase">Captions · Metadata · Badges</div>
+        <div style="font-size:11px;color:var(--sub)">DM Sans 600</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 5. CSS VARIABLES ═══ -->
+<div class="section" id="css-vars">
+  <div class="section-label">05 · CSS Variables</div>
+  <h2>Design Token Reference</h2>
+  <p class="section-desc">Copy-paste ready CSS custom properties for all Origin3 interfaces. All products inherit these tokens; GovLens overrides the primary hue to green.</p>
+
+  <table class="var-table">
+    <thead>
+      <tr><th>Variable</th><th>Value</th><th>Swatch</th><th>Usage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="var-name">--o3</td><td>#2563EB</td><td><div class="var-swatch" style="background:#2563EB"></div></td><td>Primary brand color, buttons, links, accents</td></tr>
+      <tr><td class="var-name">--o3-2</td><td>#3B82F6</td><td><div class="var-swatch" style="background:#3B82F6"></div></td><td>Hover states, interactive highlights, secondary CTA</td></tr>
+      <tr><td class="var-name">--o3-light</td><td>#93C5FD</td><td><div class="var-swatch" style="background:#93C5FD"></div></td><td>Dark-mode accent, "3" in wordmark on dark</td></tr>
+      <tr><td class="var-name">--o3bg</td><td>#EFF6FF</td><td><div class="var-swatch" style="background:#EFF6FF"></div></td><td>Section backgrounds, banner fills</td></tr>
+      <tr><td class="var-name">--o3bg2</td><td>#DBEAFE</td><td><div class="var-swatch" style="background:#DBEAFE"></div></td><td>Dashed borders, hover backgrounds</td></tr>
+      <tr><td class="var-name">--dark</td><td>#0C1929</td><td><div class="var-swatch" style="background:#0C1929"></div></td><td>Dark mode bg, footer, sidebar, nav dark variant</td></tr>
+      <tr><td class="var-name">--text</td><td>#0F172A</td><td><div class="var-swatch" style="background:#0F172A"></div></td><td>Primary body text color</td></tr>
+      <tr><td class="var-name">--muted</td><td>#475569</td><td><div class="var-swatch" style="background:#475569"></div></td><td>Secondary text, descriptions, captions</td></tr>
+      <tr><td class="var-name">--sub</td><td>#94A3B8</td><td><div class="var-swatch" style="background:#94A3B8"></div></td><td>Tertiary text, timestamps, metadata</td></tr>
+      <tr><td class="var-name">--border</td><td>#E2E8F0</td><td><div class="var-swatch" style="background:#E2E8F0"></div></td><td>Card borders, dividers, table lines</td></tr>
+      <tr><td class="var-name">--surf</td><td>#F8FAFC</td><td><div class="var-swatch" style="background:#F8FAFC"></div></td><td>Surface/card background, input fields</td></tr>
+      <tr><td class="var-name">--amber</td><td>#D97706</td><td><div class="var-swatch" style="background:#D97706"></div></td><td>Warnings, pending status, attention</td></tr>
+      <tr><td class="var-name">--red</td><td>#DC2626</td><td><div class="var-swatch" style="background:#DC2626"></div></td><td>Errors, destructive actions, alerts</td></tr>
+      <tr><td class="var-name">--green</td><td>#0F6E56</td><td><div class="var-swatch" style="background:#0F6E56"></div></td><td>Success states, GovLens product brand</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ 6. CLEAR SPACE ═══ -->
+<div class="section" id="clearspace">
+  <div class="section-label">06 · Clear Space & Minimum Size</div>
+  <h2>Logo Protection Area</h2>
+  <p class="section-desc">Maintain clear space equal to the width of the "3" in the wordmark on all sides. No other elements should enter this zone.</p>
+
+  <div class="clearspace-demo">
+    <span class="clearspace-x top"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="0" x2="5" y2="14"/><polyline points="2,3 5,0 8,3"/><polyline points="2,11 5,14 8,11"/></svg> 1x</span>
+    <span class="clearspace-x bottom"><svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"><line x1="5" y1="0" x2="5" y2="14"/><polyline points="2,3 5,0 8,3"/><polyline points="2,11 5,14 8,11"/></svg> 1x</span>
+    <span class="clearspace-x left"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"><line x1="0" y1="5" x2="14" y2="5"/><polyline points="3,2 0,5 3,8"/><polyline points="11,2 14,5 11,8"/></svg> 1x</span>
+    <span class="clearspace-x right"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"><line x1="0" y1="5" x2="14" y2="5"/><polyline points="3,2 0,5 3,8"/><polyline points="11,2 14,5 11,8"/></svg> 1x</span>
+    <div class="wordmark">Origin<span style="color:var(--o3)">3</span></div>
+  </div>
+
+  <div class="subsection" style="margin-top:32px">
+    <h3>Minimum Sizes</h3>
+    <p>Digital: minimum 100px width for full wordmark, 24px for icon mark. Print: minimum 25mm width for full wordmark, 8mm for icon mark.</p>
+  </div>
+</div>
+
+<!-- ═══ 7. DO'S & DON'TS ═══ -->
+<div class="section" id="dos-donts">
+  <div class="section-label">07 · Usage Rules</div>
+  <h2>Do's & Don'ts</h2>
+  <p class="section-desc">Protect brand consistency by following these guidelines across all materials.</p>
+
+  <div class="dos-grid">
+    <div class="do-card">
+      <div class="do-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polyline points="20 6 9 17 4 12"/></svg> DO</div>
+      <div class="do-body">
+        <div class="do-item">Use the official color pairings: dark Origin + blue 3 on light, white Origin + sky 3 on dark</div>
+        <div class="do-item">Maintain clear space around the wordmark at all times</div>
+        <div class="do-item">Use Sora ExtraBold (800) for the wordmark — never any other weight</div>
+        <div class="do-item">Place the wordmark on solid or near-solid backgrounds</div>
+        <div class="do-item">Use the icon mark (O3) for favicons, app icons, and small spaces</div>
+        <div class="do-item">Use "Origin3" as one word — no space before the 3</div>
+        <div class="do-item">Keep GovLens green exclusively within GovLens product materials</div>
+        <div class="do-item">Use Filipino tagline for Philippine government audiences</div>
+      </div>
+    </div>
+    <div class="dont-card">
+      <div class="dont-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> DON'T</div>
+      <div class="dont-body">
+        <div class="dont-item">Change the wordmark colors (e.g., green "3", red "Origin")</div>
+        <div class="dont-item">Add drop shadows, outlines, or effects to the wordmark</div>
+        <div class="dont-item">Stretch, rotate, or skew the wordmark</div>
+        <div class="dont-item">Place the wordmark on busy photographic backgrounds</div>
+        <div class="dont-item">Write "ORIGIN3" in all caps — always mixed case "Origin3"</div>
+        <div class="dont-item">Write "Origin 3" with a space — it is one word: Origin3</div>
+        <div class="dont-item">Reference external AI brand names (OpenAI, ChatGPT, etc.) in any Origin3 materials</div>
+        <div class="dont-item">Use GovLens green as Origin3's primary color — blue is the parent brand</div>
+        <div class="dont-item">Use the logo smaller than the minimum size specifications</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 8. DARK MODE ═══ -->
+<div class="section dark-section" id="dark-mode">
+  <div class="section-label">08 · Dark Mode</div>
+  <h2>Dark Theme Guidelines</h2>
+  <p class="section-desc">Dark mode uses --dark (#0C1929) as the background — a deep navy, not pure black. Blues shift toward the sky/light end of the spectrum for readability. Text inverts to white with opacity levels for hierarchy.</p>
+
+  <div class="subsection">
+    <h3>Dark Mode Color Mapping</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px">
+      <div style="background:#0C1929;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,.06)">
+        <div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Background</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--o3-light)">#0C1929</div>
+      </div>
+      <div style="background:#111D2E;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,.06)">
+        <div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Surface / Cards</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--o3-light)">#111D2E</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,.06)">
+        <div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Elevated Surface</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--o3-light)">rgba(255,255,255,.04)</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px">
+      <div style="background:#111D2E;border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.06);text-align:center">
+        <div style="font-size:16px;color:rgba(255,255,255,1);margin-bottom:4px">Aa</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.3)">Primary · 100%</div>
+      </div>
+      <div style="background:#111D2E;border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.06);text-align:center">
+        <div style="font-size:16px;color:rgba(255,255,255,.65);margin-bottom:4px">Aa</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.3)">Secondary · 65%</div>
+      </div>
+      <div style="background:#111D2E;border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.06);text-align:center">
+        <div style="font-size:16px;color:rgba(255,255,255,.4);margin-bottom:4px">Aa</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.3)">Tertiary · 40%</div>
+      </div>
+      <div style="background:#111D2E;border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.06);text-align:center">
+        <div style="font-size:16px;color:rgba(255,255,255,.2);margin-bottom:4px">Aa</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.3)">Disabled · 20%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 9. PRODUCT BRANDS ═══ -->
+<div class="section" id="product-brands">
+  <div class="section-label">09 · Product Brand Architecture</div>
+  <h2>Parent & Sub-brands</h2>
+  <p class="section-desc">Origin3 is the parent brand. Each product has its own visual identity that lives under the Origin3 umbrella. The "by Origin3" endorsement always appears with product wordmarks in formal contexts.</p>
+
+  <div class="subsection">
+    <h3>Brand Hierarchy</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:16px">
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin-bottom:4px">Origin<span style="color:var(--o3)">3</span></div>
+        <div style="font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;font-weight:600">Parent Brand</div>
+        <div style="width:40px;height:3px;background:var(--o3);border-radius:2px;margin:12px auto"></div>
+        <div style="font-size:12px;color:var(--muted)">Blue #2563EB / Navy #0C1929</div>
+      </div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:#0B1612;margin-bottom:4px">Gov<span style="color:#0F6E56">Lens</span></div>
+        <div style="font-size:11px;color:#4A6B5C;text-transform:uppercase;letter-spacing:1px;font-weight:600">Product Brand</div>
+        <div style="width:40px;height:3px;background:#0F6E56;border-radius:2px;margin:12px auto"></div>
+        <div style="font-size:12px;color:#4A6B5C">Green #0F6E56 / Mint #9FE1CB</div>
+      </div>
+      <div style="background:var(--o3bg);border:1px solid var(--o3bg2);border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin-bottom:4px">o3 <span style="color:var(--o3)">Identity</span></div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600">Internal Service</div>
+        <div style="width:40px;height:3px;background:var(--o3);border-radius:2px;margin:12px auto"></div>
+        <div style="font-size:12px;color:var(--muted)">Inherits Origin3 blue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Co-branding Rule</h3>
+    <p>When a product wordmark appears alongside "by Origin3", the product wordmark is always larger and dominant. The "by Origin3" text sits below or beside in a muted tone at 30–40% of the product wordmark size. On the GovLens product, the Origin3 blue never replaces GovLens green.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center">
+        <div style="font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:var(--dark)">Gov<span style="color:#0F6E56">Lens</span></div>
+        <div style="font-size:12px;color:var(--sub);margin-top:4px">by Origin3</div>
+      </div>
+      <div style="background:var(--dark);border-radius:14px;padding:32px;text-align:center">
+        <div style="font-family:'Sora',sans-serif;font-size:32px;font-weight:800;color:var(--white)">Gov<span style="color:#9FE1CB">Lens</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,.3);margin-top:4px">by Origin3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Node Tier Naming</h3>
+    <p>Origin3 Node tiers are capability-named, not hardware-named. Always use the official tier names: <strong>Node</strong>, <strong>Node Plus</strong>, <strong>Node Pro</strong>, <strong>Enterprise</strong>. Never reference specific CPU/GPU specs in the tier name itself.</p>
+  </div>
+</div>
+
+<!-- ═══ 10. EMAIL SIGNATURE ═══ -->
+<div class="section" id="email-sig">
+  <div class="section-label">10 · Email Signature</div>
+  <h2>Email Signature Template</h2>
+  <p class="section-desc">Standard email signature for all Origin3 team members. Keep it clean — no images, no social icons, no quotes.</p>
+
+  <div class="app-grid">
+    <div class="app-card">
+      <div class="app-card-header">Standard Signature</div>
+      <div class="app-card-body">
+        <div class="email-sig">
+          <div class="sig-name">Anthony Dela Cruz</div>
+          <div class="sig-title">Founder & Technical Lead</div>
+          <div class="sig-divider"></div>
+          <div class="sig-logo">Origin<span>3</span></div>
+          <div class="sig-company">Technology that serves the people.</div>
+          <div class="sig-contact">
+            <a href="#">origin3.ph</a><br>
+            +63 917 xxx xxxx<br>
+            <span style="color:var(--sub)">anthony@origin3.ph</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-card-header">Compact Signature (for replies)</div>
+      <div class="app-card-body">
+        <div class="email-sig">
+          <div class="sig-name">Anthony Dela Cruz</div>
+          <div class="sig-title">Founder, <a href="#" style="color:var(--o3);text-decoration:none">Origin3</a></div>
+          <div class="sig-contact" style="margin-top:4px">
+            +63 917 xxx xxxx · <a href="#">origin3.ph</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 11. BUSINESS CARD ═══ -->
+<div class="section" id="business-card">
+  <div class="section-label">11 · Business Card</div>
+  <h2>Calling Card Design</h2>
+  <p class="section-desc">Standard 3.5" × 2" business card. Three front variants with QR code linking to origin3.ph. Back is clean — wordmark + tagline only. Print on 350gsm matte card stock with soft-touch lamination.</p>
+
+  <div class="subsection">
+    <h3>Variant A — Split Accent (Recommended)</h3>
+    <p>Left accent bar with subtle grid pattern. Best for: general use, government meetings, conferences.</p>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-card-header">Front — Variant A</div>
+        <div class="app-card-body">
+          <div class="bcard bcard-v-a">
+            <div class="bcard-front">
+              <div class="bcard-accent">
+                <div class="icon-mark">O3</div>
+              </div>
+              <div class="bcard-content">
+                <div>
+                  <div class="bcard-logo">Origin<span>3</span></div>
+                  <div style="font-size:12px;color:var(--sub);margin-top:2px">Technology that serves the people.</div>
+                </div>
+                <div>
+                  <div class="bcard-name">Anthony Dela Cruz</div>
+                  <div class="bcard-role">Founder & Technical Lead</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-end">
+                  <div class="bcard-info" style="text-align:left">
+                    +63 917 xxx xxxx<br>
+                    anthony@origin3.ph
+                  </div>
+                  <div class="bcard-qr-front">
+                    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="0" y="0" width="14" height="14" rx="2" fill="#2563EB"/><rect x="2" y="2" width="10" height="10" rx="1" fill="white"/><rect x="4" y="4" width="6" height="6" rx="1" fill="#2563EB"/>
+                      <rect x="30" y="0" width="14" height="14" rx="2" fill="#2563EB"/><rect x="32" y="2" width="10" height="10" rx="1" fill="white"/><rect x="34" y="4" width="6" height="6" rx="1" fill="#2563EB"/>
+                      <rect x="0" y="30" width="14" height="14" rx="2" fill="#2563EB"/><rect x="2" y="32" width="10" height="10" rx="1" fill="white"/><rect x="4" y="34" width="6" height="6" rx="1" fill="#2563EB"/>
+                      <rect x="18" y="18" width="8" height="8" rx="1.5" fill="#2563EB"/>
+                      <rect x="18" y="0" width="4" height="4" rx="1" fill="#2563EB" opacity=".5"/><rect x="18" y="8" width="4" height="4" rx="1" fill="#2563EB" opacity=".4"/>
+                      <rect x="0" y="18" width="4" height="4" rx="1" fill="#2563EB" opacity=".5"/><rect x="8" y="18" width="4" height="4" rx="1" fill="#2563EB" opacity=".6"/>
+                      <rect x="30" y="18" width="4" height="4" rx="1" fill="#2563EB" opacity=".5"/><rect x="38" y="18" width="6" height="4" rx="1" fill="#2563EB" opacity=".4"/>
+                      <rect x="18" y="30" width="4" height="4" rx="1" fill="#2563EB" opacity=".6"/><rect x="18" y="38" width="4" height="6" rx="1" fill="#2563EB" opacity=".5"/>
+                      <rect x="30" y="30" width="4" height="4" rx="1" fill="#2563EB" opacity=".5"/><rect x="38" y="38" width="6" height="6" rx="1" fill="#2563EB" opacity=".5"/>
+                    </svg>
+                    <div class="bcard-qr-url">origin3.ph</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-card-header">Back</div>
+        <div class="app-card-body">
+          <div class="bcard">
+            <div class="bcard-back">
+              <div class="wordmark">Origin<span>3</span></div>
+              <div class="tagline">Technology that serves the people.</div>
+              <div class="bcard-back-stripe"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Variant B — Corner Accent</h3>
+    <p>Clean white front with a geometric corner badge. Best for: executive meetings, investor conversations.</p>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-card-header">Front — Variant B</div>
+        <div class="app-card-body">
+          <div class="bcard bcard-v-b">
+            <div class="bcard-front">
+              <div class="bcard-corner"><div class="icon-mark">O3</div></div>
+              <div style="position:relative;z-index:1">
+                <div class="bcard-logo">Origin<span>3</span></div>
+              </div>
+              <div style="position:relative;z-index:1">
+                <div class="bcard-name">Anthony Dela Cruz</div>
+                <div class="bcard-role">Founder & Technical Lead</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1">
+                <div class="bcard-info" style="text-align:left">
+                  +63 917 xxx xxxx<br>
+                  anthony@origin3.ph
+                </div>
+                <div class="bcard-qr-front">
+                  <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="14" height="14" rx="2" fill="#2563EB"/><rect x="2" y="2" width="10" height="10" rx="1" fill="white"/><rect x="4" y="4" width="6" height="6" rx="1" fill="#2563EB"/>
+                    <rect x="30" y="0" width="14" height="14" rx="2" fill="#2563EB"/><rect x="32" y="2" width="10" height="10" rx="1" fill="white"/><rect x="34" y="4" width="6" height="6" rx="1" fill="#2563EB"/>
+                    <rect x="0" y="30" width="14" height="14" rx="2" fill="#2563EB"/><rect x="2" y="32" width="10" height="10" rx="1" fill="white"/><rect x="4" y="34" width="6" height="6" rx="1" fill="#2563EB"/>
+                    <rect x="18" y="18" width="8" height="8" rx="1.5" fill="#2563EB"/>
+                    <rect x="30" y="30" width="4" height="4" rx="1" fill="#2563EB" opacity=".5"/><rect x="38" y="38" width="6" height="6" rx="1" fill="#2563EB" opacity=".5"/>
+                  </svg>
+                  <div class="bcard-qr-url">origin3.ph</div>
+                </div>
+              </div>
+              <div class="bcard-bar-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-card-header">Back</div>
+        <div class="app-card-body">
+          <div class="bcard">
+            <div class="bcard-back">
+              <div class="wordmark">Origin<span>3</span></div>
+              <div class="tagline">Teknolohiyang naglilingkod sa mamamayan.</div>
+              <div class="bcard-back-stripe"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Variant C — Dark Premium</h3>
+    <p>Dark background with subtle grid texture. Best for: tech events, startup networking, DICT/DOST meetings.</p>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-card-header">Front — Variant C</div>
+        <div class="app-card-body">
+          <div class="bcard bcard-v-c">
+            <div class="bcard-front">
+              <div class="bcard-accent-line"></div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
+                <div class="bcard-logo">Origin<span>3</span></div>
+              </div>
+              <div style="position:relative;z-index:1">
+                <div class="bcard-name">Anthony Dela Cruz</div>
+                <div class="bcard-role">Founder & Technical Lead</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1">
+                <div class="bcard-info" style="text-align:left">
+                  +63 917 xxx xxxx<br>
+                  anthony@origin3.ph
+                </div>
+                <div class="bcard-qr-front bcard-qr-dark">
+                  <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="14" height="14" rx="2" fill="#93C5FD"/><rect x="2" y="2" width="10" height="10" rx="1" fill="#0C1929"/><rect x="4" y="4" width="6" height="6" rx="1" fill="#93C5FD"/>
+                    <rect x="30" y="0" width="14" height="14" rx="2" fill="#93C5FD"/><rect x="32" y="2" width="10" height="10" rx="1" fill="#0C1929"/><rect x="34" y="4" width="6" height="6" rx="1" fill="#93C5FD"/>
+                    <rect x="0" y="30" width="14" height="14" rx="2" fill="#93C5FD"/><rect x="2" y="32" width="10" height="10" rx="1" fill="#0C1929"/><rect x="4" y="34" width="6" height="6" rx="1" fill="#93C5FD"/>
+                    <rect x="18" y="18" width="8" height="8" rx="1.5" fill="#93C5FD"/>
+                    <rect x="18" y="0" width="4" height="4" rx="1" fill="#93C5FD" opacity=".5"/><rect x="18" y="8" width="4" height="4" rx="1" fill="#93C5FD" opacity=".4"/>
+                    <rect x="30" y="30" width="4" height="4" rx="1" fill="#93C5FD" opacity=".5"/><rect x="38" y="38" width="6" height="6" rx="1" fill="#93C5FD" opacity=".4"/>
+                  </svg>
+                  <div class="bcard-qr-url" style="color:rgba(255,255,255,.35)">origin3.ph</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-card-header">Back — Dark</div>
+        <div class="app-card-body">
+          <div class="bcard">
+            <div class="bcard-back" style="background:var(--dark);position:relative">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:16px 16px"></div>
+              <div class="wordmark" style="position:relative;z-index:1">Origin<span>3</span></div>
+              <div class="tagline" style="position:relative;z-index:1;color:rgba(255,255,255,.3)">Technology that serves the people.</div>
+              <div class="bcard-back-stripe" style="background:linear-gradient(90deg,var(--o3),var(--o3-2),var(--o3-light),transparent)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Print Specifications</h3>
+    <p>Size: 3.5" × 2" (89mm × 51mm) with 3mm bleed. Paper: 350gsm matte card stock with soft-touch lamination on both sides. For Variant C, use soft-touch black card stock. The accent bar in Variant A can use spot UV coating for tactile contrast. Blue: CMYK C85 M60 Y0 K0 (approximation of #2563EB).</p>
+    <p>QR code: minimum 12mm × 12mm in print. Generate actual QR from origin3.ph with the O3 icon mark centered. For the dark variant, use sky blue (#93C5FD) QR modules on dark background.</p>
+  </div>
+</div>
+
+<!-- ═══ 12. APPAREL ═══ -->
+<div class="section" id="apparel">
+  <div class="section-label">12 · Apparel & Merchandise</div>
+  <h2>Polo, Jacket & Shirt</h2>
+  <p class="section-desc">Logo placement for team apparel. Chest logo uses the compact horizontal wordmark. Three color variants: dark, white, and blue.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="apparel-item">
+      <div class="apparel-shape polo-shape">
+        <div class="collar"></div>
+        <div class="chest-logo">Origin<span>3</span></div>
+        <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:4px">Technology that serves the people.</div>
+      </div>
+      <div class="apparel-label">Dark Polo / Jacket</div>
+      <div class="apparel-note">White wordmark + Sky accent</div>
+    </div>
+    <div class="apparel-item">
+      <div class="apparel-shape polo-shape polo-shape-white">
+        <div class="collar"></div>
+        <div class="chest-logo">Origin<span>3</span></div>
+        <div style="font-size:9px;color:var(--sub);margin-top:4px">Technology that serves the people.</div>
+      </div>
+      <div class="apparel-label">White Polo / T-shirt</div>
+      <div class="apparel-note">Dark wordmark + Blue accent</div>
+    </div>
+    <div class="apparel-item">
+      <div class="apparel-shape polo-shape polo-shape-blue">
+        <div class="collar"></div>
+        <div class="chest-logo">Origin<span>3</span></div>
+        <div style="font-size:9px;color:rgba(255,255,255,.4);margin-top:4px">Technology that serves the people.</div>
+      </div>
+      <div class="apparel-label">Blue Polo / Jacket</div>
+      <div class="apparel-note">White wordmark + Sky accent</div>
+    </div>
+  </div>
+
+  <div class="subsection" style="margin-top:32px">
+    <h3>Placement Rules</h3>
+    <p>Chest logo: left chest, 3cm from collar seam, 8cm from center line. Maximum embroidery width: 8cm. For jackets, the back can carry the full wordmark at 15cm width centered.</p>
+    <p>Tagline text appears below the wordmark at 30% of the wordmark font size. On embroidered items, the tagline may be omitted if it becomes illegible at small sizes.</p>
+  </div>
+</div>
+
+<!-- ═══ 13. UI COMPONENTS ═══ -->
+<div class="section" id="ui-components">
+  <div class="section-label">13 · UI Components</div>
+  <h2>Interface Building Blocks</h2>
+  <p class="section-desc">Standard component patterns for Origin3 web applications. All components use the CSS variables defined in this brand book. Product-specific interfaces (like GovLens) override --o3 with their product color.</p>
+
+  <div class="subsection">
+    <h3>Buttons</h3>
+    <div class="ui-row">
+      <button class="ui-btn ui-btn-primary">Primary Action</button>
+      <button class="ui-btn ui-btn-secondary">Secondary</button>
+      <button class="ui-btn ui-btn-ghost">Ghost Button</button>
+      <button class="ui-btn ui-btn-danger">Destructive</button>
+    </div>
+    <p>Primary buttons: 10px border-radius (hero/large), 8px (nav/compact). 600 weight. Large: 15px font, 14px 30px padding. Compact: 13px font, 10px 22px padding. Hover shifts to --o3-2 with 1px translateY lift.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Input Fields</h3>
+    <div class="ui-row">
+      <input class="ui-input-demo" placeholder="Search..." type="text">
+    </div>
+    <p>Inputs: 8px radius, 1px --border, --surf background. Focus state adds --o3 border + 3px blue shadow ring.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>Status Badges</h3>
+    <div class="ui-row">
+      <span class="ui-badge ui-badge-green"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Active</span>
+      <span class="ui-badge ui-badge-amber"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#854d0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending</span>
+      <span class="ui-badge ui-badge-blue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> In Review</span>
+      <span class="ui-badge ui-badge-red"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#991b1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Offline</span>
+    </div>
+    <p>Badges: 20px radius pill, 11px font, 600 weight. 12px inline SVG icon, stroke-only, matching the semantic text color. Background uses the semantic light tint.</p>
+  </div>
+
+  <div class="subsection">
+    <h3>KPI Cards</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:8px">LGUs Active</div>
+        <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--dark)">12</div>
+        <div style="font-size:11px;color:var(--o3);font-weight:500;margin-top:4px;display:flex;align-items:center;gap:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> +4 this quarter</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:8px">Datasets</div>
+        <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--dark)">847</div>
+        <div style="font-size:11px;color:var(--green);font-weight:500;margin-top:4px;display:flex;align-items:center;gap:3px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> +23% growth</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:8px">AI Queries</div>
+        <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--dark)">3.2K</div>
+        <div style="font-size:11px;color:var(--o3);font-weight:500;margin-top:4px">this month</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 18px">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:8px">MRR</div>
+        <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:var(--dark)">₱186K</div>
+        <div style="font-size:11px;color:var(--green);font-weight:500;margin-top:4px">+18% vs prev</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Deployed Products Reference</h3>
+    <p>These are previously deployed Origin3 products that established the brand in government tech: <strong>BuildPASS</strong>, <strong>VISITA</strong>, <strong>WorkPASS</strong> (Baguio City, 2020) and <strong>Apayao Digital Services</strong> (2025). When referencing these in materials, use the same type system and parent-brand blue.</p>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<script>
+// Active sidebar link tracking
+const sections = document.querySelectorAll('[id]');
+const sidebarLinks = document.querySelectorAll('.sidebar a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      sidebarLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -80% 0px' });
+
+sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
